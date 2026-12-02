@@ -88,11 +88,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         pickerClickMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in
             MainActor.assumeIsolated { self?.closePicker() }
         }
-        if model.shouldPresentSetup && !CommandLine.arguments.contains("--smoke-test") && !CommandLine.arguments.contains("--setup-smoke-test") {
+        if model.shouldPresentSetup && !CommandLine.arguments.contains("--smoke-test") && !CommandLine.arguments.contains("--setup-smoke-test") && !CommandLine.arguments.contains("--quit-menu-smoke-test") {
             model.beginSetup(resume: UserDefaults.standard.bool(forKey: "onboardingStarted"))
             UserDefaults.standard.set(true, forKey: "hasLaunched")
         }
         if CommandLine.arguments.contains("--show") { showMainWindow() }
+        if CommandLine.arguments.contains("--quit-menu-smoke-test") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in self?.runQuitMenuSmokeTest() }
+        }
         if CommandLine.arguments.contains("--setup") {
             model.beginSetup()
         }
@@ -151,6 +154,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if pickerPanel == nil {
             let hosting = NSHostingController(rootView: QuickPicker(model: model))
             let panel = PickerPanel(contentRect: .zero, styleMask: .borderless, backing: .buffered, defer: false)
+            panel.title = "QScreen quick menu"
+            panel.setAccessibilityRole(.window)
+            panel.setAccessibilityLabel(model.text("QScreen 快速菜单", "QScreen quick menu"))
             panel.isReleasedWhenClosed = false
             panel.isOpaque = false
             panel.backgroundColor = .clear
@@ -248,6 +254,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         view.cacheDisplay(in: view.bounds, to: bitmap)
         let data = bitmap.representation(using: .png, properties: [:])
         try? data?.write(to: URL(fileURLWithPath: path))
+    }
+
+    private func runQuitMenuSmokeTest() {
+        openPicker()
+        let directory = ProcessInfo.processInfo.environment["QSCREEN_CAPTURE_DIR"] ?? "/tmp/qscreen-smoke"
+        try? FileManager.default.createDirectory(atPath: directory, withIntermediateDirectories: true)
+        pickerPanel?.contentView?.layoutSubtreeIfNeeded()
+        captureView(pickerPanel?.contentView, to: "\(directory)/quit-menu.png")
+        guard let panel = pickerPanel, let content = panel.contentView else { NSApp.terminate(nil); return }
+        // Dispatch a real down/up pair at the visible Quit control, as the
+        // existing menu smoke test does for Escape. A layout miss fails below.
+        let point = NSPoint(x: content.bounds.maxX - 31, y: 21.5)
+        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+            if let event = NSEvent.mouseEvent(with: type, location: point, modifierFlags: [],
+                                             timestamp: ProcessInfo.processInfo.systemUptime,
+                                             windowNumber: panel.windowNumber, context: nil,
+                                             eventNumber: 1, clickCount: 1, pressure: 1) {
+                NSApp.sendEvent(event)
+            }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            try? Data("failed\n".utf8).write(to: URL(fileURLWithPath: "\(directory)/quit-button-failed.txt"))
+            NSApp.terminate(nil)
+        }
     }
 
     private func enterText(_ value: String, placeholder: String) -> Bool {
@@ -460,6 +490,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool { showMainWindow(); return true }
     func applicationWillTerminate(_ notification: Notification) {
+        if CommandLine.arguments.contains("--quit-menu-smoke-test") {
+            let directory = ProcessInfo.processInfo.environment["QSCREEN_CAPTURE_DIR"] ?? "/tmp/qscreen-smoke"
+            try? Data("terminated\n".utf8).write(to: URL(fileURLWithPath: "\(directory)/quit-menu-terminated.txt"))
+        }
         closePreview()
         closePicker()
         if !CommandLine.arguments.contains("--smoke-test") { model.endAway() }

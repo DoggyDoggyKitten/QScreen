@@ -2,6 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build/tests
+xcrun swiftc -swift-version 5 -warnings-as-errors -parse-as-library \
+  App/InstanceLock.swift Tests/InstanceLockProbe.swift -o build/tests/instance-lock-probe
+PYTHONDONTWRITEBYTECODE=1 python3 Tests/InstanceLockTests.py
 PYTHONDONTWRITEBYTECODE=1 python3 Tests/NotarizationTests.py
 xcrun clang -fobjc-arc -Wall -Wextra -Werror -I Shared \
   Shared/QSState.m Tests/StateTests.m -framework AppKit -framework ScreenSaver \

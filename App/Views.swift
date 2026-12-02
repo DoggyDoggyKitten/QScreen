@@ -334,6 +334,11 @@ struct QuickPicker: View {
                 .buttonStyle(.plain)
                 Spacer()
                 LanguageSwitch(model: model)
+                Divider().frame(height: 14).padding(.horizontal, 3)
+                Button(model.text("退出", "Quit")) { NSApp.terminate(nil) }
+                    .buttonStyle(.plain)
+                    .help(model.text("退出 QScreen", "Quit QScreen"))
+                    .accessibilityLabel(model.text("退出 QScreen", "Quit QScreen"))
             }
             .font(.system(size: 12))
             .foregroundStyle(.secondary)
