@@ -1,0 +1,15 @@
+name: Store first install
+on:
+  push:
+    branches: [codex/store-clean-install-validation]
+permissions:
+  contents: read
+jobs:
+  clean-install:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 Experiments/AppStoreSandbox/CleanInstall/run.py
