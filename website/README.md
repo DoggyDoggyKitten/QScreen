@@ -10,7 +10,7 @@ Local preview:
 python3 -m http.server 8776 --bind 127.0.0.1 --directory website
 ```
 
-The browser demo changes the character, reason, return time and background. The off-work state has no timer. Direction 4 demonstrates the menu-bar flow; its simulated desktop does not lock the visitor's computer. Directions 2 and 3 have a keyboard-dismissible expanded preview. Reduced motion is respected. Downloads point to the signed and notarized 1.0.0 DMG on GitHub Releases.
+The browser demo changes the character, reason, return time and background. The off-work state has no timer. Direction 4 demonstrates the menu-bar flow; its simulated desktop does not lock the visitor's computer. Directions 2 and 3 have a keyboard-dismissible expanded preview. Reduced motion is respected. Downloads point to the signed and notarized 1.0.1 DMG on GitHub Releases.
 
 GitHub Pages publishes only this directory using `.github/workflows/pages.yml`. No server, credentials, account creation, analytics or external font service is used by the page. GitHub's hosting infrastructure has its own request logging. The homepage is indexable; the five retained review previews are marked `noindex`.
 

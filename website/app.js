@@ -1,6 +1,7 @@
 'use strict';
 
-const DOWNLOAD = 'https://github.com/DoggyDoggyKitten/QScreen/releases/download/v1.0.0/QScreen-1.0.0-notarized.dmg';
+const VERSION = '1.0.1';
+const DOWNLOAD = `https://github.com/DoggyDoggyKitten/QScreen/releases/download/v${VERSION}/QScreen-${VERSION}-notarized.dmg`;
 const REPO = 'https://github.com/DoggyDoggyKitten/QScreen';
 const presets = [
   { id: 'lunch', title: 'Out for lunch', short: 'Lunch', pal: 'Lunch Bear', minutes: 30, bg: '#f7f0e3', body: '#bd8865' },
@@ -82,7 +83,7 @@ const selected = () => presets.find(p => p.id === state.reason);
 const returnText = () => state.reason === 'offwork' ? 'See you tomorrow' : `Back in about ${state.minutes} ${state.minutes === 1 ? 'minute' : 'minutes'}`;
 const download = (label = 'Download for Mac', small = false) => `<a class="button primary ${small ? 'small' : ''}" href="${DOWNLOAD}">${icon('apple', 21)}${label}${icon('arrow', 18)}</a>`;
 const header = () => `<header class="site-header"><a class="brand" href="./" aria-label="QScreen home"><img src="assets/wordmark.png" width="160" height="54" alt="QScreen"></a><div class="header-actions">${state.view === 0 ? '<a class="text-link how-link" href="#how-it-works">How it works</a>' : ''}<a class="text-link github-link" href="${REPO}" target="_blank" rel="noopener noreferrer">${icon('github', 18)}<span>GitHub</span></a>${download('Get QScreen', true)}</div></header>`;
-const footer = () => `<footer class="site-footer"><span>QScreen 1.0.0</span><span>macOS 13+ <i>·</i> Apple Silicon & Intel <i>·</i> <a href="${REPO}" target="_blank" rel="noopener noreferrer">GitHub ${icon('arrow', 13)}</a></span></footer>`;
+const footer = () => `<footer class="site-footer"><span>QScreen ${VERSION}</span><span>macOS 13+ <i>·</i> Apple Silicon & Intel <i>·</i> <a href="${REPO}" target="_blank" rel="noopener noreferrer">GitHub ${icon('arrow', 13)}</a></span></footer>`;
 const stamp = () => `<span class="trust-note">${icon('check', 14)} Apple notarized · Free & open source</span>`;
 const dots = '<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>';
 

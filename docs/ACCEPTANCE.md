@@ -16,7 +16,7 @@
 
 同日本机完成 1.0.1 的 Developer ID 签名与公证：屏保、App、DMG 三次提交均为 Accepted，无 issues；票据、签名、双架构及 Gatekeeper 检查通过。安装到 `/Applications/QScreen.app`，同步更新用户屏保模块，旧的两个 App 与屏保移至本机 `build/previous-installations/` 备份，旧 0.5.4 安装盘已推出。安装版再次通过实际菜单退出、退出后打开、同路径/跨路径重复启动及 Launch Services 强制新实例测试，最终仅一个已安装的 1.0.1 进程运行。GitHub macOS CI 通过。
 
-1.0.1 安装包目前保存在本机构建输出中，尚未发布 GitHub Release；公共稳定下载仍为 1.0.0。
+2026-12-07，按用户明确授权将同一份已公证的 1.0.1 DMG 发布为 GitHub 正式 Release，并同步 README 与官网链接。未重新构建或改写公证产物；此前另一台 Mac 的 1.0.0 基线验收与本次本机的补丁验证仍分别记录。
 
 ## 1.0.0 发布依据
 

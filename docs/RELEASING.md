@@ -2,7 +2,13 @@
 
 ## Current stable release
 
-[QScreen 1.0.0](https://github.com/DoggyDoggyKitten/QScreen/releases/tag/v1.0.0) is the latest stable release. The screen saver, app and DMG were rebuilt, Developer ID signed, notarized and stapled; all three Apple submissions returned Accepted with no issues. Gatekeeper and mounted-package checks passed, and the exact source commit passed macOS CI.
+[QScreen 1.0.1](https://github.com/DoggyDoggyKitten/QScreen/releases/tag/v1.0.1) adds Quit directly to the quick menu and prevents duplicate app instances across installation paths. The exact source is `d92d751c69ade256818364d514cbedc08ddc372b`. App, screen saver and DMG received Accepted notarization results with no issues; signatures, tickets, universal architectures and Gatekeeper checks passed. The installed build passed bilingual menu quit, same/different-path launch, concurrent cold launch and crash recovery checks, and macOS CI passed.
+
+Published on 2026-12-07 at the owner's request. Only the notarized DMG is attached. This patch has not been claimed to have a new owner-performed browser-download test on a second Mac; the local notarization manifest retains that distinction.
+
+## Earlier stable release
+
+[QScreen 1.0.0](https://github.com/DoggyDoggyKitten/QScreen/releases/tag/v1.0.0) was the first stable release. The screen saver, app and DMG were rebuilt, Developer ID signed, notarized and stapled; all three Apple submissions returned Accepted with no issues. Gatekeeper and mounted-package checks passed, and the exact source commit passed macOS CI.
 
 The owner confirmed cross-Mac download, installation, external-display and authenticated-lock testing of 0.5.4-rc.1 and authorized the stable release. The 1.0.0 App/Shared/screen-saver source differs only in version/build metadata from that tested baseline. This is recorded in [Acceptance](ACCEPTANCE.md); the newly rebuilt 1.0.0 artifact is not claimed to have separate owner-performed browser-download testing.
 
