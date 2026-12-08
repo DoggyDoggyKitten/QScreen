@@ -170,6 +170,9 @@ function syncMenu() {
   prompt.inert = state.menu || !state.desktop;
 }
 
+const homeTitle = document.title;
+const productGuide = document.getElementById('about-qscreen');
+
 function render(view, push = true) {
   state.view = views[view] ? view : 0;
   state.menu = false;
@@ -179,8 +182,9 @@ function render(view, push = true) {
   document.querySelector('meta[name="robots"]').content = state.view === 0 ? 'index, follow' : 'noindex, nofollow';
   document.querySelectorAll('.design-options [data-view]').forEach(el => { const active = Number(el.dataset.view) === state.view; el.classList.toggle('active', active); if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current'); });
   document.getElementById('main').innerHTML = views[state.view]();
+  if (state.view === 0) document.querySelector('.site-footer').before(productGuide);
   const name = document.querySelector(`.design-options [data-view="${state.view}"]`)?.textContent.trim();
-  document.title = state.view === 0 ? 'QScreen — A little out of office' : `QScreen — ${name}`;
+  document.title = state.view === 0 ? homeTitle : `QScreen — ${name}`;
   if (push) history.pushState({ view: state.view }, '', `?view=${state.view}`);
   sync();
 }

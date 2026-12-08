@@ -9,7 +9,7 @@
 
 <img src="docs/images/QScreenStory.png" width="900" alt="A duck takes a restroom break; their manager finds the empty desk, then sees when they will be back on QScreen.">
 
-[Download QScreen](https://github.com/DoggyDoggyKitten/QScreen/releases/download/v1.0.1/QScreen-1.0.1-notarized.dmg), drag QScreen to Applications, then follow setup. Or [build from source](docs/DEVELOPMENT.md#build-and-install).
+[Download QScreen](https://github.com/DoggyDoggyKitten/QScreen/releases/download/v1.0.1/QScreen-1.0.1-notarized.dmg), drag QScreen to Applications, then follow setup. [Try the interactive demo](https://doggydoggykitten.github.io/QScreen/) or [build from source](docs/DEVELOPMENT.md#build-and-install).
 
 <img src="docs/images/HowToUse.png" width="900" alt="Click the QScreen menu bar icon, adjust your return time, and choose a reason to lock. Control Option Q also opens the menu.">
 

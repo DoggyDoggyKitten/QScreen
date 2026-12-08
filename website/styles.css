@@ -100,3 +100,11 @@ body[data-design="0"] .keyboard-hint{margin-bottom:0}
 
 .guide-arrow-mobile{display:none}
 @media(max-width:760px){.guide-arrow-desktop{display:none}.guide-arrow-mobile{display:initial}}
+
+.static-home,.product-guide {width:min(680px,calc(100% - 48px));margin:48px auto}
+.static-home img {height:auto}
+.product-guide > p {margin:12px 0 22px}
+.product-guide details {border-top:1px solid var(--line);padding:12px 0}
+.product-guide summary {cursor:pointer;font-weight:750}
+.product-guide details p {margin-top:8px}
+.product-guide a {color:var(--green-dark);text-decoration:underline}

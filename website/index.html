@@ -5,12 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#faf8f0">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="A little out-of-office screen saver for your Mac. Pick a little friend, set your return time, and step away with QScreen.">
-    <title>QScreen — A little out of office</title>
+    <title>QScreen — Away messages and return times on your Mac screen saver</title>
+    <meta name="description" content="QScreen is a free, open-source Mac screen saver that shows coworkers why you stepped away and when you’ll be back, with animated animals and a menu bar shortcut.">
+    <link rel="canonical" href="https://doggydoggykitten.github.io/QScreen/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QScreen — Away messages and return times on your Mac screen saver">
+    <meta property="og:description" content="QScreen is a free, open-source Mac screen saver that shows coworkers why you stepped away and when you’ll be back, with animated animals and a menu bar shortcut.">
+    <meta property="og:url" content="https://doggydoggykitten.github.io/QScreen/">
+    <meta property="og:image" content="https://doggydoggykitten.github.io/QScreen/assets/previews/05.jpg">
+    <meta property="og:image:alt" content="QScreen’s interactive desk with animal break choices and a Mac screen saver preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://doggydoggykitten.github.io/QScreen/#app",
+  "name": "QScreen",
+  "url": "https://doggydoggykitten.github.io/QScreen/",
+  "description": "QScreen is a free, open-source Mac screen saver that shows coworkers why you stepped away and when you’ll be back, with animated animals and a menu bar shortcut.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 13 or later",
+  "processorRequirements": "Apple silicon or Intel",
+  "inLanguage": [
+    "en",
+    "zh-Hans"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://github.com/DoggyDoggyKitten/QScreen/blob/main/LICENSE",
+  "sameAs": "https://github.com/DoggyDoggyKitten/QScreen",
+  "downloadUrl": "https://github.com/DoggyDoggyKitten/QScreen/releases/latest",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/Nunito.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261113-home5">
-    <script src="app.js?v=20261207-release101" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261207-guide">
+    <script src="app.js?v=20261207-guide" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to preview</a>
@@ -24,8 +58,24 @@
         <a href="?view=5" data-view="5"><span>05</span> Your desk, away</a>
       </nav>
     </aside>
-    <main id="main" tabindex="-1"></main>
+    <main id="main" tabindex="-1">
+      <header class="static-home">
+        <h1><img src="assets/wordmark.png" width="200" alt="QScreen"></h1>
+        <a class="button primary" href="https://github.com/DoggyDoggyKitten/QScreen/releases/latest">Download for Mac</a>
+      </header>
+      <section class="product-guide" id="about-qscreen" aria-labelledby="guide-title">
+        <h2 id="guide-title">How can I leave an away message on my Mac?</h2>
+        <p>QScreen is a free, open-source Mac screen saver. Choose a break and a return time from the menu bar. While you’re away, coworkers see an animated animal, your message and how long until you’re back. For example, choose Coffee break for 10 minutes to leave the coffee cat at your desk.</p>
+        <details id="screen-lock">
+          <summary>Does QScreen lock my Mac?</summary>
+          <p>During setup, select QScreen as your macOS screen saver and set macOS to require a password immediately. QScreen checks that setting before starting the screen saver. macOS handles unlocking. The website demo is only a preview.</p>
+        </details>
+        <details id="installation">
+          <summary>Will it work on my Mac?</summary>
+          <p>QScreen runs on macOS 13 or later on Apple silicon and Intel Macs, in English and Chinese. Download the signed and notarized DMG from <a href="https://github.com/DoggyDoggyKitten/QScreen/releases/latest">GitHub Releases</a>, drag QScreen to Applications and follow setup. The <a href="https://github.com/DoggyDoggyKitten/QScreen">source code</a> is available under the MIT license.</p>
+        </details>
+      </section>
+    </main>
     <div class="sr-only" role="status" aria-live="polite" id="announcement"></div>
-    <noscript><p class="no-script">These interactive previews need JavaScript. <a href="https://github.com/DoggyDoggyKitten/QScreen/releases/latest">Download QScreen</a>.</p></noscript>
   </body>
 </html>
